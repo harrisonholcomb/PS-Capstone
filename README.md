@@ -4,7 +4,9 @@ An interactive product capstone exploring how roommates might coordinate shared-
 
 [View the live prototype](https://shared-space-recognition-demo.harrison-holcomb.chatgpt.site/#demo)
 
-![Three sink states used in the prototype](prototype/sink-messiness-50.png)
+[Download the product demo video](docs/media/Shared_Space_Product_Demo.mp4)
+
+![Kitchen sink in the Watch state](prototype/sink-messiness-50.jpg)
 
 ## The problem
 
@@ -35,13 +37,15 @@ These observations informed neutral alert language, anonymous manual requests, c
 
 ## Prototype features
 
-- 20%, 50%, and 80% sink states with green, amber, and red feedback
-- An alert only when the sink reaches the 80% attention threshold
-- A synchronized Spaces view with live-monitoring indicators
+- Clean, Watch, and Needs attention sink states with green, amber, and red feedback
+- A Board alert when the sink reaches Needs attention
+- A synchronized Board and Spaces view with room status indicators
+- A customizable multi-floor plan with movable, resizable rooms, room colors, and ownership controls
+- A simulated overhead Kitchen camera feed that follows the sink state
 - Automatic cleanup recognition in the demo flow
 - Manual household requests with three urgency levels
 - Identified or anonymous posting and completion
-- One reaction per viewer on each recognition message
+- One reaction per viewer on each recognition message, synced between Board and Thanks
 - Newest-first activity ordering and relative timestamps
 - Board recognition for 24 hours, followed by a seven-day Thanks archive
 - Browser-local persistence for the single-device prototype
@@ -55,7 +59,9 @@ The interface is a concept prototype, not evidence that a camera or identity sys
 - `prototype/` contains the complete static HTML, CSS, JavaScript, images, and user-flow assets.
 - `docs/Roommate_Shared_Space_Status_PRD.docx` contains the product requirements document.
 - `docs/Prototype_Review_Research_Kit.docx` contains the moderated research guide, questionnaire, observation sheets, and synthesis tools.
-- `docs/Shared_Space_Recognition_User_Flow.png` is a presentation-ready user-flow image.
+- [Recognition user flow](docs/Shared_Space_Recognition_User_Flow.png) shows how a cleanup becomes a recognition post.
+- [Go-to-market roadmap](docs/Shared_Space_GTM_Gantt_Chart.png) is an illustrative 18-month rollout from the apartment beta to the public app and sensor kit.
+- [Product demo](docs/media/Shared_Space_Product_Demo.mp4) and [sensor demo](docs/media/Shared_Space_Sensor_Demo.mp4) walk through the current prototype.
 
 Raw interview files and internal QA exports are intentionally excluded to protect participant privacy and keep this portfolio repository focused.
 

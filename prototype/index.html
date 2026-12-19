@@ -1,53 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Interactive capstone demo of a shared-space sensor and recognition board for roommates." />
-  <title>Shared Space Recognition Demo</title>
+  <meta name="site-kind" content="software" />
+  <meta name="page-type" content="software" />
+  <title>Shared Space Recognition</title>
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="concept-shared.css" />
+  <link rel="stylesheet" href="hearth.css" />
 </head>
-<body>
+<body class="concept concept-hearth">
   <header class="topbar">
     <a class="brand" href="#demo" aria-label="Shared Space home">
       <span class="brand-mark" aria-hidden="true">S</span>
-      <span><strong>Shared Space</strong><small>Household care, made visible</small></span>
+      <span><strong>Shared Space</strong><small>house care, done right</small></span>
     </a>
-    <span class="prototype-chip">CAPSTONE PROTOTYPE</span>
   </header>
 
   <main>
     <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="wrap">
       <div class="section-heading">
         <div>
-          <p class="eyebrow">INTERACTIVE SCENARIO</p>
           <h2 id="demo-title">Friday night at the kitchen sink</h2>
         </div>
         <button class="text-button" id="resetButton" type="button">↻ Reset demo</button>
       </div>
 
       <div class="stepper" aria-label="Scenario progress">
-        <div class="step is-active" data-step="0"><span>1</span><b>20% · Clean</b></div>
-        <div class="step" data-step="1"><span>2</span><b>50% · Watch</b></div>
-        <div class="step" data-step="2"><span>3</span><b>80% · Attention</b></div>
-        <div class="step" data-step="3"><span>4</span><b>Recognized</b></div>
+        <div class="step is-active" data-step="0"><span aria-hidden="true"></span><b>Clean</b></div>
+        <div class="step" data-step="1"><span aria-hidden="true"></span><b>Watch</b></div>
+        <div class="step" data-step="2"><span aria-hidden="true"></span><b>Needs attention</b></div>
+        <div class="step" data-step="3"><span aria-hidden="true"></span><b>Recognized</b></div>
       </div>
 
       <div class="demo-grid">
         <article class="scene-card" aria-labelledby="scene-title">
           <div class="card-header">
-            <div><p class="card-kicker">PHYSICAL SPACE</p><h3 id="scene-title">Kitchen sink</h3></div>
-            <span class="live-pill"><i></i> SENSOR ONLINE</span>
+            <div><h3 id="scene-title">Kitchen sink</h3></div>
+            <span class="live-pill"><i></i> Sensor online</span>
           </div>
 
           <div class="kitchen" id="kitchenScene" aria-live="polite">
-            <img class="kitchen-photo" id="kitchenPhoto" src="sink-messiness-20.png" alt="Real-life shared kitchen sink at 20 percent messiness with a green-lit sensor mounted above it">
+            <img class="kitchen-photo" id="kitchenPhoto" src="sink-messiness-20.jpg" width="1536" height="1024" alt="Mostly clear shared kitchen sink with a green-lit sensor mounted above it">
             <button class="sensor-hotspot" id="sensorInfoButton" type="button" aria-expanded="false" aria-controls="sensorDetail"><span class="sr-only">Show details for the overhead cleanliness sensor</span></button>
             <div class="sensor-reading">
               <span>Live surface estimate</span>
-              <strong id="surfaceStatus">20% messy · clean</strong>
-              <div class="meter"><i id="meterFill"></i></div>
-              <small id="readingCaption">Green · no action needed</small>
+              <strong id="surfaceStatus">Clean</strong>
+              <small id="readingCaption">No action needed</small>
             </div>
           </div>
 
@@ -58,73 +60,111 @@
 
           <div class="scene-action">
             <p id="sceneNarration">The sink is mostly clear, and the physical sensor shows green.</p>
-            <button class="button button-accent" id="primaryAction" type="button">Add a few dishes · 50%</button>
+            <button class="button button-accent" id="primaryAction" type="button">Add a few dishes</button>
           </div>
         </article>
 
         <article class="phone-card" aria-labelledby="board-title">
           <div class="phone-shell">
-            <div class="phone-top"><span>9:41</span><i></i><i></i><i></i></div>
             <div class="app-header">
-              <div><small>UNIT 402</small><h3 id="board-title">Home board</h3></div>
+              <div class="app-title-block"><div class="app-title-row"><h3 id="board-title">Unit 402</h3><button class="title-edit" id="renameSpaceButton" type="button" hidden aria-label="Rename this space">✎</button></div></div>
               <div class="app-actions">
                 <div class="avatars" aria-label="Household members"><span>J</span><span>M</span><span>A</span></div>
                 <button class="request-add" id="openRequestDialog" type="button">+ Request</button>
               </div>
             </div>
-            <div class="status-summary">
-              <span class="status-dot" id="statusDot"></span>
-              <div><small>KITCHEN SINK</small><strong id="appStatus">All clear</strong></div>
-              <b id="statusScore">Clear</b>
-            </div>
+            <section class="room-overview" id="roomOverview" aria-labelledby="roomOverviewTitle">
+              <h4 id="roomOverviewTitle">Rooms at a glance</h4>
+              <div id="boardRooms"></div>
+            </section>
             <section class="requests-panel" id="requestsPanel" aria-labelledby="requests-title">
-              <div class="feed-label"><span id="requests-title">OPEN REQUESTS</span><span id="requestCount">0 REQUESTS</span></div>
+              <div class="feed-label"><h4 id="requests-title">Open requests</h4><span id="requestCount">0 requests</span></div>
               <div class="request-list" id="requestList" aria-live="polite"></div>
             </section>
-            <div class="feed-label activity-label"><span>TODAY</span><span>HOUSEHOLD ACTIVITY</span></div>
+            <div class="feed-label activity-label"><h4>Household activity</h4><span>Today</span></div>
             <div class="feed" id="activityFeed" aria-live="polite">
               <div class="empty-state" id="emptyState" hidden>
                 <span>✓</span><b>Nothing needs attention</b><small>The board stays quiet when the house is in rhythm.</small>
               </div>
               <div class="recognition-feed" id="recognitionFeed">
                 <article class="feed-card recognition-card bathroom-card" id="bathroomCard" data-message-id="bathroom-clean">
-                  <div class="feed-icon">✓</div>
-                  <div><small>BATHROOM · HOUSEHOLD MOMENT</small><span class="activity-age" data-activity-age>2h ago</span><b>Alex cleaned the bathroom</b><p>A little care that makes the whole apartment nicer.</p>
+                  <div class="feed-icon" aria-hidden="true">✦</div>
+                  <div><b>Alex cleaned the bathroom</b><span class="activity-age" data-activity-age>2h ago</span>
                     <div class="reaction-row" aria-label="React to Alex cleaning the bathroom"><button type="button" data-reaction="bath-heart" aria-pressed="false">♥ <span>1</span></button><button type="button" data-reaction="bath-spark" aria-pressed="false">✨ <span>2</span></button></div>
                   </div>
                 </article>
                 <article class="feed-card recognition-card" id="recognitionCard" hidden data-message-id="sink-clean">
-                  <div class="feed-icon">♥</div>
-                  <div><small>HOUSEHOLD MOMENT</small><span class="activity-age" data-activity-age>Just now</span><b><span id="recognitionName">Jordan</span> reset the kitchen sink</b><p>Thanks for picking up the slack and making the space nicer for everyone.</p>
-                    <div class="reaction-row" aria-label="Choose one reaction"><button type="button" data-reaction="heart" aria-pressed="false">♥ <span>2</span></button><button type="button" data-reaction="spark" aria-pressed="false">✨ <span>1</span></button><button type="button" data-reaction="thanks" aria-pressed="false">Say thanks</button></div>
+                  <div class="feed-icon" aria-hidden="true">♥</div>
+                  <div><b><span id="recognitionName">Jordan</span> reset the kitchen sink</b><span class="activity-age" data-activity-age>Just now</span>
+                    <div class="reaction-row" aria-label="Choose one reaction"><button type="button" data-reaction="heart" aria-pressed="false">♥ <span>0</span></button><button type="button" data-reaction="spark" aria-pressed="false">✨ <span>0</span></button><button type="button" data-reaction="thanks" aria-pressed="false">Say thanks</button></div>
                   </div>
                 </article>
               </div>
               <article class="feed-card alert-card" id="alertCard" hidden>
                 <div class="feed-icon">!</div>
-                <div><small>KITCHEN · SENSOR</small><b>The sink may need a reset</b><p>A surface change has remained for 25 minutes.</p><span class="neutral-copy">No person is assigned or blamed.</span></div>
+                <div><b>The sink may need a reset</b><p>Kitchen sensor detected a change for 25 minutes.</p></div>
               </article>
               <article class="feed-card clean-card" id="cleanCard" hidden>
                 <div class="feed-icon">✓</div>
-                <div><small>KITCHEN · SENSOR</small><b>The sink looks clear again</b><p>Household identity signal matched Jordan. Posting recognition automatically…</p><span class="identity-match">J · Jordan detected nearby</span></div>
+                <div><b>The sink looks clear again</b><p>Household identity signal matched Jordan. Posting recognition automatically…</p><span class="identity-match">Jordan detected nearby</span></div>
               </article>
             </div>
             <section class="spaces-view" id="spacesView" hidden aria-label="Unit 402 spaces and ownership">
-              <div class="spaces-monitor-row"><span class="spaces-live"><i></i> LIVE MONITORING</span><small>Updates with the demo</small></div>
-              <div class="spaces-summary"><span><i class="clean-dot"></i>Green · 0–39%</span><span><i class="watch-dot"></i>Yellow · 40–79%</span><span><i class="care-dot"></i>Red · 80%+</span></div>
-              <div class="unit-plan">
-                <article class="unit-room room-b1 state-clean"><span class="owner-badge">J</span><b>Bedroom 1</b><small>Jordan · 10% messy</small></article>
-                <article class="unit-room room-b2 state-watch"><span class="owner-badge">M</span><b>Bedroom 2</b><small>Maya · 45% messy</small></article>
-                <article class="unit-room room-b3 state-clean"><span class="owner-badge">A</span><b>Bedroom 3</b><small>Alex · 20% messy</small></article>
-                <article class="unit-room room-bath1 state-clean"><span class="owner-badge shared">JM</span><span class="live-pulse" aria-label="Live monitoring"></span><b>Bath</b><small>Shared · 20% messy</small></article>
-                <article class="unit-room room-bath2 state-clean"><span class="owner-badge shared">MA</span><span class="live-pulse" aria-label="Live monitoring"></span><b>Bath</b><small>Shared · 25% messy</small></article>
-                <article class="unit-room room-living state-watch"><span class="owner-badge shared">JMA</span><span class="live-pulse" aria-label="Live monitoring"></span><b>Living room</b><small>Shared · 50% messy</small><div class="appliance-chip state-watch"><span>Dining table</span><strong>50%</strong></div></article>
-                <article class="unit-room room-kitchen state-clean" id="kitchenSpace"><span class="owner-badge shared">JMA</span><span class="live-pulse" aria-label="Kitchen is monitored live"></span><b>Kitchen</b><small id="kitchenMessinessLabel">Shared · 20% messy</small><div class="appliances"><span class="sink-chip state-clean" id="sinkSpaceChip">Sink · 20% messy</span><span class="state-clean">Counter · M · 32%</span></div></article>
+              <div class="spaces-map-stage" id="spacesMapStage">
+                <div class="layout-toolbar floor-toolbar">
+                  <select id="floorSelect" aria-label="Switch floor"></select>
+                  <div>
+                    <button type="button" id="addRoomButton">Add room</button>
+                    <button type="button" id="addFloorButton">Add floor</button>
+                    <button type="button" id="deleteFloorButton">Delete floor</button>
+                  </div>
+                </div>
+                <p class="sr-only" id="floorFeedback" role="status"></p>
+                <div class="unit-plan" id="unitPlan" aria-label="Interactive apartment floor plan"></div>
               </div>
-              <p class="spaces-note"><b>Percentages show messiness.</b> Ownership shows who agreed to watch a space—not who is blamed when it gets messy.</p>
+              <section class="room-detail" id="roomDetail" hidden aria-labelledby="roomDetailTitle">
+                <button type="button" class="room-detail-back" id="roomDetailBack" aria-label="Back to all spaces"><span aria-hidden="true">←</span> All spaces</button>
+                <div class="room-detail-heading">
+                  <div class="room-detail-title-row"><h4 id="roomDetailTitle">Kitchen</h4><button type="button" id="renameRoomButton" aria-label="Rename this room">✎</button></div>
+                </div>
+                <div class="room-detail-grid" id="roomStatusGrid">
+                  <div class="room-stat room-status" aria-live="polite">
+                    <span>Status</span>
+                    <strong id="roomSensorStatus"><i class="room-sensor-dot" id="roomSensorDot" aria-hidden="true"></i><span id="roomSensorAvailability">Online</span></strong>
+                    <strong class="room-detail-state state-clean" id="roomDetailState">Clean</strong>
+                  </div>
+                  <figure class="room-camera" id="roomCamera" aria-label="Simulated sensor camera" hidden>
+                    <video id="roomCameraVideo" width="768" height="512" muted loop playsinline preload="metadata"></video>
+                  </figure>
+                </div>
+                <details class="room-color-setting" id="roomColorSetting">
+                  <summary><span class="room-color-preview" id="roomColorPreview" aria-hidden="true"></span>Room color</summary>
+                  <div class="room-color-options">
+                    <div class="room-color-swatches" id="roomColorSwatches" role="group" aria-label="Preset room colors"></div>
+                    <label class="room-color-custom" for="roomColor">Custom color
+                      <input type="color" id="roomColor" value="#748496">
+                    </label>
+                  </div>
+                </details>
+                <div class="room-ownership">
+                  <div><span>Room ownership</span><small>Select anyone who helps watch this space</small></div>
+                  <div class="owner-options" id="roomOwnerOptions" aria-label="Room owners">
+                    <button type="button" data-owner-id="jordan" aria-pressed="false"><span>J</span>Jordan</button>
+                    <button type="button" data-owner-id="maya" aria-pressed="false"><span>M</span>Maya</button>
+                    <button type="button" data-owner-id="alex" aria-pressed="false"><span>A</span>Alex</button>
+                  </div>
+                  <p class="owner-empty-note" id="ownerEmptyNote" hidden>No owner assigned. Anyone can still help with this room.</p>
+                </div>
+                <button type="button" class="room-remove-action" id="deleteRoomButton">Delete room</button>
+              </section>
             </section>
             <section class="thanks-view" id="thanksView" hidden aria-label="Recent household thanks">
-              <div class="thanks-hero">♥</div><b>Care noticed this week</b><p>Recognition moves here after 24 hours and remains visible for one week.</p>
+              <section id="demoThanks" hidden aria-labelledby="demoThanksTitle">
+                <h4 class="thanks-week-title" id="demoThanksTitle">This demo</h4>
+                <div id="demoThanksCards" class="demo-thanks-cards" aria-live="polite"></div>
+              </section>
+              <h4 class="thanks-week-title">This week</h4>
+              <p>After 24 hours on the Board, thanks land here for the rest of the week.</p>
               <div class="thanks-history" id="thanksHistory" aria-live="polite"></div>
             </section>
             <nav class="app-nav" aria-label="Demo app navigation">
@@ -135,44 +175,93 @@
           </div>
         </article>
       </div>
+      </div>
     </section>
 
     <section class="flow-section" aria-labelledby="flow-title">
+      <div class="wrap">
       <div class="section-heading compact">
         <div>
-          <p class="eyebrow">ONE USER FLOW</p>
           <h2 id="flow-title">How recognition happens</h2>
           <p class="flow-intro">The system detects both the physical reset and the participating household member, then posts recognition automatically.</p>
         </div>
       </div>
       <figure class="flow-export">
-        <img src="user-flow-diagram.png" alt="Centered box-and-arrow user flow: sink state changes, the sensor detects a persistent change, a roommate cleans, the reset and Jordan's identity are detected automatically, and recognition is posted. If nobody cleans, the alert stays open.">
+        <img src="user-flow-diagram.png" width="1800" height="720" loading="lazy" alt="Centered box-and-arrow user flow: sink state changes, the sensor detects a persistent change, a roommate cleans, the reset and Jordan's identity are detected automatically, and recognition is posted. If nobody cleans, the alert stays open.">
         <figcaption>
-          <span>High-resolution image · 1800 × 720 px</span>
-          <a class="flow-download" href="user-flow-diagram.png" download="Shared-Space-Recognition-User-Flow.png">Download PNG <span aria-hidden="true">↓</span></a>
+          <span>1800 × 720 px</span>
+          <a class="flow-download" href="user-flow-diagram.png" download="Shared-Space-Recognition-User-Flow.png">Download PNG</a>
         </figcaption>
       </figure>
+      </div>
     </section>
 
     <section class="concept-section" aria-labelledby="concept-title">
-      <div class="section-heading compact"><div><p class="eyebrow">PHYSICAL + DIGITAL SKETCH</p><h2 id="concept-title">What the system could look like</h2></div></div>
+      <div class="wrap">
+      <div class="section-heading compact"><div><h2 id="concept-title">What the system could look like</h2></div></div>
       <div class="concept-grid">
         <article class="concept-card physical-concept">
-          <div class="concept-copy"><span class="concept-number">A</span><h3>Counter sensor puck</h3><p>A removable module tracks one defined zone and pairs the cleanup event with an opt-in household identity signal.</p><ul><li>Surface-change sensing</li><li>Phone or wearable proximity</li><li>Visible pause button</li></ul></div>
-          <div class="puck-sketch" aria-label="Sketch of a small sensor mounted under a kitchen cabinet"><div class="cabinet-sketch">UNDER CABINET</div><div class="puck"><i></i><span></span></div><div class="beam"></div><div class="surface-sketch"><span></span><span></span><span></span></div></div>
+          <div class="concept-copy"><h3>Counter sensor puck</h3><p>A removable module tracks one defined zone and pairs the cleanup event with an opt-in household identity signal.</p><ul><li>Surface-change sensing</li><li>Phone or wearable proximity</li><li>Visible pause button</li></ul></div>
+          <div class="puck-sketch" aria-label="Sketch of a small sensor mounted under a kitchen cabinet"><div class="cabinet-sketch">Under cabinet</div><div class="puck"><i></i><span></span></div><div class="beam"></div><div class="surface-sketch"><span></span><span></span><span></span></div></div>
         </article>
         <article class="concept-card digital-concept">
-          <div class="concept-copy"><span class="concept-number">B</span><h3>Shared bulletin board</h3><p>A tablet near the entrance—or the same view on each phone—shows only what needs attention and what deserves thanks.</p><ul><li>Neutral household language</li><li>Manual correction for false alerts</li><li>Recognition, not points</li></ul></div>
-          <div class="board-sketch" aria-label="Sketch of a wall-mounted digital bulletin board"><div class="mini-top">UNIT 402 <span>●</span></div><div class="mini-map"><i class="room room-one">Bath</i><i class="room room-two">Kitchen</i><i class="room room-three">Living</i></div><div class="mini-note"><b>♥ Thanks, Jordan</b><span>Kitchen sink reset</span></div></div>
+          <div class="concept-copy"><h3>Shared bulletin board</h3><p>A tablet near the entrance—or the same view on each phone—shows only what needs attention and what deserves thanks.</p><ul><li>Neutral household language</li><li>Manual correction for false alerts</li><li>Recognition, not points</li></ul></div>
+          <div class="board-sketch" aria-label="Sketch of a wall-mounted digital bulletin board"><div class="mini-top">Unit 402 <span>●</span></div><div class="mini-map"><i class="room room-one">Bath</i><i class="room room-two">Kitchen</i><i class="room room-three">Living</i></div><div class="mini-note"><b>♥ Thanks, Jordan</b><span>Kitchen sink reset</span></div></div>
         </article>
       </div>
       <div class="feasibility-note"><b>Capstone feasibility boundary</b><p>Automatic identity is an unvalidated concept assumption. A prototype should test opt-in participation, attribution accuracy, correction controls, and whether recognition still feels positive when the system names someone automatically.</p></div>
+      </div>
     </section>
   </main>
 
+  <dialog class="name-dialog" id="spaceNameDialog">
+    <form method="dialog" id="spaceNameForm">
+      <button class="dialog-close" type="button" data-close-dialog="spaceNameDialog" aria-label="Close">×</button>
+      <h3>Name this space</h3><p>This name appears at the top of the Spaces tab.</p>
+      <label for="spaceNameInput">Space name</label><input id="spaceNameInput" name="spaceName" maxlength="40" required autocomplete="off">
+      <button class="dialog-primary" type="submit">Save name</button>
+    </form>
+  </dialog>
+
+  <dialog class="name-dialog" id="roomNameDialog">
+    <form method="dialog" id="roomNameForm">
+      <button class="dialog-close" type="button" data-close-dialog="roomNameDialog" aria-label="Close">×</button>
+      <h3 id="roomNameHeading">Add a room</h3>
+      <label for="roomNameInput">Room name</label><input id="roomNameInput" name="roomName" maxlength="24" required autocomplete="off">
+      <button class="dialog-primary" type="submit" id="roomNameSubmit">Add room</button>
+    </form>
+  </dialog>
+
+  <dialog class="name-dialog" id="addFloorDialog" aria-labelledby="addFloorTitle">
+    <form id="addFloorForm">
+      <button class="dialog-close" type="button" data-close-dialog="addFloorDialog" aria-label="Close">×</button>
+      <h3 id="addFloorTitle">Add a floor</h3>
+      <label for="floorNameInput">Floor name</label>
+      <input id="floorNameInput" maxlength="32" required placeholder="Upstairs or Basement">
+      <button class="dialog-primary" type="submit">Add floor</button>
+    </form>
+  </dialog>
+
+  <dialog class="name-dialog" id="deleteRoomDialog" aria-labelledby="deleteRoomTitle">
+    <form id="deleteRoomForm">
+      <button class="dialog-close" type="button" data-close-dialog="deleteRoomDialog" aria-label="Cancel">×</button>
+      <h3 id="deleteRoomTitle">Delete room?</h3>
+      <button class="dialog-primary" type="submit">Delete room</button>
+    </form>
+  </dialog>
+
+  <dialog class="name-dialog" id="deleteFloorDialog" aria-labelledby="deleteFloorTitle" aria-describedby="deleteFloorSummary">
+    <form id="deleteFloorForm">
+      <button class="dialog-close" type="button" data-close-dialog="deleteFloorDialog" aria-label="Cancel">×</button>
+      <h3 id="deleteFloorTitle">Delete this floor?</h3>
+      <p id="deleteFloorSummary"></p>
+      <button class="dialog-primary" type="submit">Delete floor</button>
+    </form>
+  </dialog>
+
   <dialog class="request-dialog" id="requestDialog" aria-labelledby="request-dialog-title">
     <form class="request-form" id="requestForm">
-      <div class="dialog-heading"><div><p class="card-kicker">HOUSEHOLD REQUEST</p><h2 id="request-dialog-title">What needs doing?</h2></div><button class="dialog-close" type="button" data-close-dialog="requestDialog" aria-label="Close request form">×</button></div>
+      <div class="dialog-heading"><div><h2 id="request-dialog-title">What needs doing?</h2></div><button class="dialog-close" type="button" data-close-dialog="requestDialog" aria-label="Close request form">×</button></div>
       <label class="field-label" for="requestText">Request</label>
       <textarea id="requestText" name="requestText" maxlength="160" rows="3" required placeholder="e.g. Please take the laundry out of the washer"></textarea>
       <div class="field-help"><span>Shared with the whole household</span><span id="requestCharCount">0 / 160</span></div>
@@ -196,7 +285,7 @@
 
   <dialog class="request-dialog completion-dialog" id="completionDialog" aria-labelledby="completion-dialog-title">
     <form class="request-form" id="completionForm">
-      <div class="dialog-heading"><div><p class="card-kicker">REQUEST COMPLETE</p><h2 id="completion-dialog-title">Who handled it?</h2></div><button class="dialog-close" type="button" data-close-dialog="completionDialog" aria-label="Close completion form">×</button></div>
+      <div class="dialog-heading"><div><h2 id="completion-dialog-title">Who handled it?</h2></div><button class="dialog-close" type="button" data-close-dialog="completionDialog" aria-label="Close completion form">×</button></div>
       <p class="completion-task" id="completionTask"></p>
       <fieldset><legend>Give credit to</legend><div class="choice-grid identity-grid">
         <label><input type="radio" name="completer" value="jordan" checked><span>J<b>Jordan</b></span></label>
@@ -208,7 +297,7 @@
     </form>
   </dialog>
 
-  <footer><span>Shared Space Recognition Demo</span><span>Illustrative prototype · Not a validated product</span></footer>
+  <footer><span>Shared Space Recognition Demo</span><span>Illustrative prototype</span></footer>
   <script src="app.js"></script>
 </body>
 </html>
